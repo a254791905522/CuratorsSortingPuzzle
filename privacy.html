@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy information for Curators Sorting Puzzle — how the app treats your data.">
+    <title>Privacy — Curators Sorting Puzzle</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0e0c0a;
+            color: #f5f0e8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(180, 140, 60, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 0% 100%, rgba(45, 90, 85, 0.06) 0%, transparent 45%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            opacity: 0.035;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 44px 20px 56px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            animation: fadeIn 0.7s ease-out;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 50px;
+            border-radius: 6px 6px 3px 3px;
+            border: 2px solid rgba(196, 165, 95, 0.45);
+            background: linear-gradient(180deg, rgba(45, 90, 85, 0.3), rgba(18, 16, 12, 0.95));
+            position: relative;
+        }
+
+        .brand-mark::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #c9a227, #6b5420);
+        }
+
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #e8dcc8;
+            letter-spacing: 0.02em;
+        }
+
+        .back-link {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #a89878;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(196, 165, 95, 0.22);
+            background: rgba(22, 19, 14, 0.65);
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .back-link:hover {
+            color: #d4af37;
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 700;
+            color: #f0e6d4;
+            margin-bottom: 10px;
+            animation: fadeIn 0.75s ease-out 0.05s both;
+        }
+
+        .lede {
+            font-size: 1rem;
+            color: #8a8074;
+            line-height: 1.65;
+            margin-bottom: 28px;
+            animation: fadeIn 0.75s ease-out 0.1s both;
+        }
+
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: rgba(22, 19, 14, 0.85);
+            border: 1px solid rgba(196, 165, 95, 0.14);
+            margin-bottom: 32px;
+            font-size: 0.82rem;
+            color: #9a9084;
+            animation: fadeIn 0.8s ease-out 0.15s both;
+        }
+
+        .meta-strip strong {
+            color: #c4a55a;
+            font-weight: 600;
+        }
+
+        article {
+            animation: fadeIn 0.85s ease-out 0.2s both;
+        }
+
+        section {
+            margin-bottom: 36px;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #d4c4a8;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(196, 165, 95, 0.12);
+        }
+
+        p {
+            font-size: 0.96rem;
+            line-height: 1.85;
+            color: #b8aea0;
+            margin-bottom: 12px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            margin: 12px 0 0;
+            padding-left: 1.15rem;
+        }
+
+        li {
+            font-size: 0.96rem;
+            line-height: 1.8;
+            color: #b8aea0;
+            margin-bottom: 8px;
+        }
+
+        li::marker {
+            color: #8b6914;
+        }
+
+        a {
+            color: #c9a227;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            color: #e8d49a;
+        }
+
+        .statement {
+            background: linear-gradient(135deg, rgba(45, 90, 85, 0.12) 0%, rgba(35, 30, 22, 0.9) 100%);
+            border: 1px solid rgba(196, 165, 95, 0.2);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin: 20px 0;
+        }
+
+        .statement p {
+            font-size: 1rem;
+            color: #e8dcc8;
+            margin: 0;
+        }
+
+        .statement em {
+            font-style: normal;
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .footnote {
+            font-size: 0.85rem;
+            color: #6b6458;
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(196, 165, 95, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(196, 165, 95, 0.08);
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: #5a5448;
+            margin: 4px 0;
+        }
+
+        footer a {
+            color: #a89878;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #d4af37;
+        }
+
+        @media (max-width: 600px) {
+            .top-bar { flex-direction: column; align-items: flex-start; }
+            h2 { font-size: 1.25rem; }
+            p, li { font-size: 0.92rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+    <div class="container">
+        <div class="top-bar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true"></div>
+                <span class="brand-title">Curators Sorting Puzzle</span>
+            </div>
+            <a href="index.html" class="back-link">← Introduction</a>
+        </div>
+
+        <h1>Privacy</h1>
+        <p class="lede">This page summarizes how <strong style="color:#e8dcc8;font-weight:600;">Curators Sorting Puzzle</strong> handles information when you play on iPhone or iPad. It is written for players and caregivers—not as legal advice.</p>
+
+        <div class="meta-strip">
+            <span><strong>App:</strong> Curators Sorting Puzzle</span>
+            <span><strong>Last updated:</strong> April 21, 2026</span>
+            <span><strong>Distribution:</strong> Apple App Store</span>
+        </div>
+
+        <article>
+            <section>
+                <h2>Plain-language summary</h2>
+                <div class="statement">
+                    <p>The developer has indicated that <em>this app does not collect data from you</em> for the purposes described on the App Store product page. Your experience is built around on-device play; we do not rely on accounts you create inside this policy page, and we do not list personal contact details here.</p>
+                </div>
+                <p>For the official “App Privacy” labels and any updates from the publisher, refer to the <a href="https://apps.apple.com/us/app/curators-sorting-puzzle/id6762348773?uo=4" target="_blank" rel="noopener noreferrer">App Store listing</a>. Apple’s own systems (such as billing, updates, or device security) are governed by Apple’s policies.</p>
+            </section>
+
+            <section>
+                <h2>What this document is not</h2>
+                <p>This static page is not a substitute for the privacy disclosures shown on the App Store at install time, and it cannot capture future feature changes. If a future version introduces new data practices, the App Store privacy details and in-app notices take precedence over older copies of this text.</p>
+            </section>
+
+            <section>
+                <h2>Gameplay and device storage</h2>
+                <p>Puzzle progress, preferences, and similar gameplay state may be kept locally on your device so sessions feel continuous. That information stays under the control of your device’s operating system unless a feature explicitly syncs through Apple or another service you authorize.</p>
+                <p>Removing the app from your device typically deletes app-specific local data, subject to how iOS or iPadOS manages storage.</p>
+            </section>
+
+            <section>
+                <h2>Categories we do not use this page to collect</h2>
+                <p>This website does not include forms, analytics beacons, or login walls. Accordingly, simply reading these pages does not create a user profile here. The following are examples of categories this site is <strong style="color:#c9bfb0;">not</strong> designed to gather:</p>
+                <ul>
+                    <li>Names, postal addresses, or email addresses submitted through this page</li>
+                    <li>Payment card data (purchases flow through Apple’s systems when applicable)</li>
+                    <li>Precise location tied to browsing this static HTML</li>
+                    <li>Cross-site tracking cookies for advertising</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Apple &amp; the App Store</h2>
+                <p>When you download or update the game, Apple processes information according to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple’s Privacy Policy</a>. That may include account, device, and transaction data needed to operate the store.</p>
+            </section>
+
+            <section>
+                <h2>Younger players</h2>
+                <p>The game is rated 4+. Parents and guardians should use Apple’s parental controls and Screen Time features to manage purchases, downloads, and play time.</p>
+            </section>
+
+            <section>
+                <h2>International players</h2>
+                <p>Regardless of region, the points above apply: this page does not collect personal data, and the app’s data practices are summarized on the App Store. Local laws may grant you additional rights regarding data held by platform providers.</p>
+            </section>
+
+            <section>
+                <h2>Changes</h2>
+                <p>We may revise this summary to keep pace with store listings or clarity improvements. The “Last updated” date at the top reflects editorial changes to this page only.</p>
+            </section>
+
+            <section>
+                <h2>Questions</h2>
+                <p>For product support or privacy questions directed at the publisher, use the support and report options available on the <a href="https://apps.apple.com/us/app/curators-sorting-puzzle/id6762348773?uo=4" target="_blank" rel="noopener noreferrer">App Store page</a> and within iOS or iPadOS as provided by Apple.</p>
+            </section>
+
+            <p class="footnote">Curators Sorting Puzzle is a mobile game distributed on the App Store. This page is an informational summary only.</p>
+        </article>
+
+        <footer>
+            <p>Curators Sorting Puzzle</p>
+            <p><a href="index.html">Introduction</a></p>
+        </footer>
+    </div>
+</body>
+</html>
